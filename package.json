@@ -1,0 +1,15 @@
+{
+  "name": "nextjs-design-patterns",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:todo-mvc": "cd apps/todo-mvc && npm run dev",
+    "dev:todo-reducer": "cd apps/todo-reducer && npm run dev",
+    "dev:todo-observable": "cd apps/todo-observable && npm run dev",
+    "dev:todo-command": "cd apps/todo-command && npm run dev",
+    "dev:ecommerce-factory": "cd apps/ecommerce-factory && npm run dev",
+    "dev:ecommerce-strategy": "cd apps/ecommerce-strategy && npm run dev",
+    "dev:dashboard-provider": "cd apps/dashboard-provider && npm run dev",
+    "dev:dashboard-hoc": "cd apps/dashboard-hoc && npm run dev"
+  }
+}
