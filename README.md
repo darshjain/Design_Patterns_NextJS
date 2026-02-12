@@ -1,339 +1,176 @@
-# Design Patterns in Next.js - Comprehensive Guide
+# Next.js Design Patterns
 
-A professional reference implementation demonstrating 14+ design patterns in production Next.js applications. Each pattern is implemented as a complete, working application solving identical problems with different architectural approaches.
+Professional implementations of design patterns in Next.js. Same application, different patterns - compare architectural approaches directly.
 
-## Overview
+## Applications
 
-This repository demonstrates how different design patterns solve the same problems, allowing direct comparison of approaches, trade-offs, and use cases.
+### Todo List (4 Pattern Implementations)
 
-## Pattern Catalog
+Same features: Add, complete, delete, filter todos
 
-### Behavioral Patterns
+| Pattern | Port | Description | When To Use |
+|---------|------|-------------|-------------|
+| **MVC** | 3001 | Model-View-Controller | Traditional apps, clear separation |
+| **Reducer** | 3002 | Redux-style state | Complex state, predictability |
+| **Observer** | 3003 | Event-driven pub/sub | Real-time, reactive updates |
+| **Command** | 3004 | Reversible operations | Undo/redo, transaction history |
 
-**Purpose**: Define communication patterns between objects
+### E-commerce (2 Pattern Implementations)
 
-- **MVC (Model-View-Controller)** - Traditional separation of concerns
-- **Reducer (Flux/Redux)** - Predictable state with pure functions
-- **Observer (Pub/Sub)** - Event-driven, decoupled communication
-- **Command** - Encapsulated actions with undo/redo support
-- **Mediator** - Centralized communication hub
-- **Strategy** - Interchangeable algorithms at runtime
+Same features: Products, cart, checkout, payments
 
-### Creational Patterns
+| Pattern | Port | Description | When To Use |
+|---------|------|-------------|-------------|
+| **Factory** | 3005 | Dynamic object creation | Multiple product types |
+| **Strategy** | 3006 | Interchangeable algorithms | Payment/shipping methods |
 
-**Purpose**: Object creation mechanisms
+### Dashboard (2 Pattern Implementations)
 
-- **Factory** - Dynamic object instantiation
-- **Builder** - Step-by-step complex object construction
-- **Singleton** - Single instance with global access
+Same features: Auth, theme, analytics, user management
 
-### Structural Patterns
-
-**Purpose**: Object composition and relationships
-
-- **Composite** - Tree structures of objects
-- **Adapter** - Interface compatibility layer
-- **Decorator** - Dynamic behavior addition
-- **Facade** - Simplified complex system interface
-
-### Architectural Patterns
-
-**Purpose**: High-level application organization
-
-- **Custom Hooks** - Reusable logic composition
-- **Provider/Context** - Global state without prop drilling
-- **Higher-Order Components** - Component enhancement
-- **Composition** - Component building blocks
-
-## Implementation Matrix
-
-### Todo Application (4 Implementations)
-
-| Pattern | Port | State Management | Key Feature |
-|---------|------|------------------|-------------|
-| MVC | 3001 | TodoModel class | Explicit layer separation |
-| Reducer | 3002 | useReducer hook | Immutable updates |
-| Observer | 3003 | TodoStore + listeners | Event-driven updates |
-| Command | 3004 | CommandHistory | Reversible operations |
-
-### E-commerce Application (3 Implementations)
-
-| Pattern | Port | Focus | Key Feature |
-|---------|------|-------|-------------|
-| Factory | 3005 | Product creation | Dynamic instantiation |
-| Strategy | 3006 | Payment methods | Interchangeable algorithms |
-| Observer | 3007 | Real-time cart | Event propagation |
-
-### Dashboard Application (3 Implementations)
-
-| Pattern | Port | Focus | Key Feature |
-|---------|------|-------|-------------|
-| Provider | 3008 | Auth & theme | Context-based sharing |
-| HOC | 3009 | Access control | Component wrapping |
-| Composition | 3010 | UI building | Composable components |
-
-### Chat Application (2 Implementations)
-
-| Pattern | Port | Focus | Key Feature |
-|---------|------|-------|-------------|
-| Mediator | 3011 | Message routing | Centralized communication |
-| Observer | 3012 | Real-time updates | Event broadcasting |
+| Pattern | Port | Description | When To Use |
+|---------|------|-------------|-------------|
+| **Provider** | 3007 | Context API state | Global state sharing |
+| **HOC** | 3008 | Component enhancement | Cross-cutting concerns |
 
 ## Quick Start
 
-### Using Makefile (Recommended)
-
 ```bash
-# See all available commands
-make help
+# Install and run any app
+make dev-todo-mvc          # http://localhost:3001
+make dev-todo-reducer      # http://localhost:3002
+make dev-ecommerce-factory # http://localhost:3005
 
-# Run specific app
-make dev-todo-mvc              # http://localhost:3001
-make dev-todo-reducer          # http://localhost:3002
-make dev-ecommerce-factory     # http://localhost:3005
-
-# Install dependencies for all apps
-make install-all
-
-# Build all apps
-make build-all
-
-# Verify all builds pass
-make verify
-
-# Get repository status
-make status
-```
-
-### Using npm directly
-
-```bash
-# Install and run specific app
+# Or manually
 cd apps/todo-mvc
 npm install
 npm run dev
 ```
 
-Visit http://localhost:3001 (or respective port)
+## Makefile Commands
+
+```bash
+make help          # Show all commands
+make setup         # Install all dependencies
+make verify        # Verify all builds pass
+make status        # Show statistics
+make build-all     # Build all apps
+```
+
+**Shortcuts:**
+- `make todo` - Run MVC pattern
+- `make reducer` - Run Reducer pattern
+- `make factory` - Run Factory pattern
 
 ## Pattern Comparison
 
-### State Management Approaches
-
-**MVC Pattern**
+### MVC Pattern
 ```typescript
-class TodoModel {
-  private todos: Todo[];
-  addTodo(text: string) { this.todos.push(...) }
-}
-class TodoController {
-  constructor(private model: TodoModel) {}
-  handleAdd(text: string) { this.model.addTodo(text) }
-}
+class TodoModel { /* data + logic */ }
+class TodoController { /* handles actions */ }
+function TodoView() { /* React UI */ }
 ```
+**Best for:** Traditional apps, explicit layer separation
 
-**Reducer Pattern**
+### Reducer Pattern
 ```typescript
 type Action = { type: 'ADD_TODO'; text: string };
-function todoReducer(state: State, action: Action): State {
-  switch(action.type) {
-    case 'ADD_TODO': return { ...state, todos: [...state.todos, newTodo] };
-  }
-}
+function todoReducer(state, action) { /* pure function */ }
 ```
+**Best for:** Complex state, predictable updates, time-travel debugging
 
-**Observer Pattern**
+### Observer Pattern
 ```typescript
 class TodoStore {
-  private listeners = new Set<() => void>();
-  subscribe(listener: () => void) { this.listeners.add(listener); }
-  notify() { this.listeners.forEach(l => l()); }
+  subscribe(listener) { /* ... */ }
+  notify() { /* ... */ }
 }
 ```
+**Best for:** Event-driven, real-time updates, decoupled components
 
-**Command Pattern**
+### Command Pattern
 ```typescript
-class AddTodoCommand implements Command {
-  execute() { /* add todo */ }
-  undo() { /* remove todo */ }
-}
-class CommandHistory {
-  execute(cmd: Command) { cmd.execute(); this.history.push(cmd); }
-  undo() { this.history.pop()?.undo(); }
+class AddTodoCommand {
+  execute() { /* ... */ }
+  undo() { /* ... */ }
 }
 ```
+**Best for:** Undo/redo, transaction management, operation history
 
-## When To Use Each Pattern
+### Factory Pattern
+```typescript
+class ProductFactory {
+  createProduct(type) { /* returns appropriate product */ }
+}
+```
+**Best for:** Dynamic object creation, plugin systems
 
-### MVC
-- Traditional web applications
-- Team familiar with MVC architecture
-- Need explicit separation of concerns
-- Server-rendered applications
+### Strategy Pattern
+```typescript
+interface PaymentStrategy {
+  process(amount) { /* ... */ }
+}
+```
+**Best for:** Runtime algorithm selection, multiple behaviors
 
-### Reducer
-- Complex state management
-- Need predictable state updates
-- Time-travel debugging required
-- Large-scale applications
+### Provider Pattern
+```typescript
+const AuthContext = createContext();
+function useAuth() { return useContext(AuthContext); }
+```
+**Best for:** Avoiding prop drilling, theme/auth state
 
-### Observer
-- Real-time applications
-- Event-driven architecture
-- Decoupled component communication
-- Reactive systems
+### HOC Pattern
+```typescript
+function withAuth(Component) {
+  return function(props) { /* enhanced component */ };
+}
+```
+**Best for:** Component enhancement, cross-cutting concerns
 
-### Command
-- Undo/redo functionality required
-- Transaction management
-- Macro recording/playback
-- Operation queuing
+## Architecture Details
 
-### Factory
-- Dynamic object creation
-- Plugin systems
-- Multiple product variants
-- Runtime type determination
-
-### Strategy
-- Multiple algorithms for same task
-- Payment processing
-- Sorting/filtering variations
-- Runtime behavior switching
-
-### Provider/Context
-- Shared application state
-- Theme management
-- Authentication state
-- Localization
-
-### HOC
-- Cross-cutting concerns
-- Authentication checks
-- Logging/analytics
-- Component enhancement
+See **ARCHITECTURE.md** for:
+- Pattern-specific architectures
+- Data flow diagrams
+- State management strategies
+- Performance considerations
+- Testing approaches
 
 ## Best Practices
 
-### General Principles
+See **BEST_PRACTICES.md** for:
+- SOLID principles
+- Pattern-specific guidelines
+- Code examples (good vs bad)
+- Performance optimization
+- Common pitfalls
 
-**1. Single Responsibility**
-Each pattern implementation focuses on one concern. Models manage data, controllers handle logic, views render UI.
+## Implementation
 
-**2. Open/Closed Principle**
-Patterns are open for extension but closed for modification. New strategies, commands, or observers can be added without changing existing code.
+See **IMPLEMENTATION_GUIDE.md** for:
+- Step-by-step guides
+- Pattern templates
+- Testing strategies
+- Code scaffolding
 
-**3. Dependency Inversion**
-Depend on abstractions, not concrete implementations. Use interfaces for commands, strategies, and observers.
+## Deployment
 
-**4. Immutability**
-Particularly in Reducer pattern - never mutate state directly, always return new objects.
+See **DEPLOYMENT.md** for:
+- Platform-specific deployment
+- Docker configuration
+- CI/CD pipelines
+- Environment setup
 
-**5. Type Safety**
-Leverage TypeScript for compile-time safety. Define clear interfaces for all pattern components.
+## Technology Stack
 
-### Pattern-Specific Practices
+- Next.js 16 (App Router)
+- React 19
+- TypeScript 5 (strict mode)
+- Tailwind CSS 4
+- Turbopack
 
-**MVC**
-- Keep models independent of views
-- Controllers should be thin, delegating to models
-- Views should only render, not contain business logic
-- Use dependency injection for testability
-
-**Reducer**
-- Reducers must be pure functions
-- Never mutate state in reducers
-- Actions should be serializable
-- Use action creators for consistency
-- Keep reducers focused and composable
-
-**Observer**
-- Always provide unsubscribe mechanism
-- Avoid memory leaks by cleaning up listeners
-- Consider using weak references for observers
-- Document notification order if it matters
-
-**Command**
-- Commands should be self-contained
-- Implement reversible operations carefully
-- Consider command composition for macros
-- Store minimal state for undo
-
-**Factory**
-- Use when object creation is complex
-- Consider caching created objects
-- Implement proper error handling
-- Document supported types
-
-**Strategy**
-- Define clear strategy interface
-- Keep strategies stateless when possible
-- Consider strategy composition
-- Use dependency injection
-
-### Performance Considerations
-
-**State Updates**
-- Use React.memo for expensive components
-- Implement shouldComponentUpdate when needed
-- Batch state updates in reducers
-- Debounce frequent updates in observers
-
-**Memory Management**
-- Clean up event listeners in useEffect
-- Unsubscribe from observers on unmount
-- Clear command history when appropriate
-- Avoid circular references
-
-**Code Splitting**
-- Lazy load pattern implementations
-- Split by route for each application
-- Dynamic imports for heavy components
-- Consider bundle size per pattern
-
-## Testing Strategies
-
-### Unit Testing
-
-**Models (MVC)**
-```typescript
-describe('TodoModel', () => {
-  it('should add todo', () => {
-    const model = new TodoModel();
-    model.addTodo('test');
-    expect(model.getTodos()).toHaveLength(1);
-  });
-});
-```
-
-**Reducers**
-```typescript
-describe('todoReducer', () => {
-  it('should handle ADD_TODO', () => {
-    const state = todoReducer(initialState, { type: 'ADD_TODO', text: 'test' });
-    expect(state.todos).toHaveLength(1);
-  });
-});
-```
-
-**Commands**
-```typescript
-describe('AddTodoCommand', () => {
-  it('should be reversible', () => {
-    const cmd = new AddTodoCommand(todos, 'test', notify);
-    cmd.execute();
-    expect(todos).toHaveLength(1);
-    cmd.undo();
-    expect(todos).toHaveLength(0);
-  });
-});
-```
-
-### Integration Testing
-
-Test pattern interactions, component rendering, and end-to-end workflows for each implementation.
-
-## Project Structure
+## Repository Structure
 
 ```
 apps/
@@ -343,57 +180,32 @@ apps/
 ├── todo-command/          # Command pattern
 ├── ecommerce-factory/     # Factory pattern
 ├── ecommerce-strategy/    # Strategy pattern
-├── ecommerce-observer/    # Observer in e-commerce
 ├── dashboard-provider/    # Provider pattern
-├── dashboard-hoc/         # HOC pattern
-├── dashboard-composition/ # Composition pattern
-├── chat-mediator/         # Mediator pattern
-└── payment-strategy/      # Strategy in payments
+└── dashboard-hoc/         # HOC pattern
 ```
 
-## Technology Stack
+## Project Status
 
-- Next.js 16 (App Router)
-- React 19
-- TypeScript 5
-- Tailwind CSS 4
-- No external state management libraries (pure implementations)
+- Build Status: 8/8 PASSING
+- TypeScript: 100% strict mode
+- Documentation: Complete
+- Quality: Production ready
+
+## Git Structure
+
+Single root repository (no submodules):
+- Root `.git/` tracks all apps
+- No individual app git repos
+- All apps in monorepo
 
 ## Contributing
 
-Each pattern implementation should:
-- Solve the same problem as other implementations
-- Include comprehensive inline documentation
-- Follow TypeScript strict mode
-- Include pattern explanation in comments
-- Demonstrate clear use cases
-- Build without errors
-- Include relevant tests
-
-## References
-
-### Books
-- "Design Patterns: Elements of Reusable Object-Oriented Software" (Gang of Four)
-- "JavaScript Patterns" by Stoyan Stefanov
-- "Learning JavaScript Design Patterns" by Addy Osmani
-
-### Online Resources
-- [Refactoring Guru - Design Patterns](https://refactoring.guru/design-patterns)
-- [Patterns.dev](https://www.patterns.dev/)
-- [React Patterns](https://reactpatterns.com/)
-
-## Makefile Commands
-
-See all commands: `make help`
-
-**Quick Commands:**
-- `make todo` - Run todo-mvc
-- `make reducer` - Run todo-reducer
-- `make factory` - Run ecommerce-factory
-- `make setup` - Initial setup
-- `make verify` - Verify all builds
-- `make status` - Show repository stats
+1. Follow existing code structure
+2. Maintain pattern purity
+3. Update relevant documentation
+4. Ensure builds pass
+5. Keep it professional
 
 ## License
 
-MIT - Use freely in commercial and personal projects
+MIT
