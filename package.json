@@ -1,6 +1,7 @@
 {
   "name": "nextjs-design-patterns",
   "version": "1.0.0",
+  "description": "Professional design patterns guide for Next.js applications",
   "private": true,
   "scripts": {
     "dev:todo-mvc": "cd apps/todo-mvc && npm run dev",
@@ -10,6 +11,25 @@
     "dev:ecommerce-factory": "cd apps/ecommerce-factory && npm run dev",
     "dev:ecommerce-strategy": "cd apps/ecommerce-strategy && npm run dev",
     "dev:dashboard-provider": "cd apps/dashboard-provider && npm run dev",
-    "dev:dashboard-hoc": "cd apps/dashboard-hoc && npm run dev"
-  }
+    "dev:dashboard-hoc": "cd apps/dashboard-hoc && npm run dev",
+    "build:all": "for dir in apps/*/; do cd \"$dir\" && npm run build && cd ../..; done",
+    "install:all": "for dir in apps/*/; do cd \"$dir\" && npm install && cd ../..; done"
+  },
+  "keywords": [
+    "nextjs",
+    "design-patterns",
+    "react",
+    "typescript",
+    "architecture",
+    "mvc",
+    "redux",
+    "observer",
+    "command",
+    "factory",
+    "strategy",
+    "provider",
+    "hoc"
+  ],
+  "author": "",
+  "license": "MIT"
 }

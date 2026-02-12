@@ -81,8 +81,34 @@ This repository demonstrates how different design patterns solve the same proble
 
 ## Quick Start
 
+### Using Makefile (Recommended)
+
 ```bash
-# Install dependencies for specific app
+# See all available commands
+make help
+
+# Run specific app
+make dev-todo-mvc              # http://localhost:3001
+make dev-todo-reducer          # http://localhost:3002
+make dev-ecommerce-factory     # http://localhost:3005
+
+# Install dependencies for all apps
+make install-all
+
+# Build all apps
+make build-all
+
+# Verify all builds pass
+make verify
+
+# Get repository status
+make status
+```
+
+### Using npm directly
+
+```bash
+# Install and run specific app
 cd apps/todo-mvc
 npm install
 npm run dev
@@ -355,6 +381,18 @@ Each pattern implementation should:
 - [Refactoring Guru - Design Patterns](https://refactoring.guru/design-patterns)
 - [Patterns.dev](https://www.patterns.dev/)
 - [React Patterns](https://reactpatterns.com/)
+
+## Makefile Commands
+
+See all commands: `make help`
+
+**Quick Commands:**
+- `make todo` - Run todo-mvc
+- `make reducer` - Run todo-reducer
+- `make factory` - Run ecommerce-factory
+- `make setup` - Initial setup
+- `make verify` - Verify all builds
+- `make status` - Show repository stats
 
 ## License
 
